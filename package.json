@@ -1,0 +1,13 @@
+{
+  "name": "school-erp-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start:backend": "cd school-backend && npm start",
+    "dev:backend": "cd school-backend && npm run dev",
+    "start:frontend": "cd school-frontend && npm run dev",
+    "dev:frontend": "cd school-frontend && npm run dev",
+    "db:view": "cd school-backend && npm run db:view"
+  }
+}
+

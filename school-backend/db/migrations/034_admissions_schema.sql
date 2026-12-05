@@ -1,0 +1,33 @@
+-- The application table was previously only present in the pgAdmin schema.
+-- This runs before 034_parent_guardian_hardening on a fresh installation.
+CREATE TABLE IF NOT EXISTS admission_applications (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+  application_number VARCHAR(50) UNIQUE NOT NULL,
+  academic_year VARCHAR(50),
+  first_name VARCHAR(100) NOT NULL,
+  last_name VARCHAR(100) NOT NULL DEFAULT '',
+  date_of_birth DATE,
+  gender VARCHAR(10),
+  applying_class_name VARCHAR(100),
+  applying_section_name VARCHAR(50),
+  parent_name VARCHAR(200),
+  parent_relationship VARCHAR(50),
+  parent_phone VARCHAR(20),
+  parent_email VARCHAR(200),
+  email VARCHAR(200),
+  phone VARCHAR(20),
+  address TEXT,
+  previous_school VARCHAR(300),
+  status VARCHAR(50) NOT NULL DEFAULT 'submitted',
+  application_date DATE DEFAULT CURRENT_DATE,
+  interview_date DATE,
+  notes TEXT,
+  assigned_to UUID REFERENCES users(id) ON DELETE SET NULL,
+  admitted_student_id UUID REFERENCES students(id) ON DELETE SET NULL,
+  reviewed_by UUID REFERENCES users(id) ON DELETE SET NULL,
+  reviewed_at TIMESTAMPTZ,
+  decision_date TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
